@@ -75,7 +75,7 @@ titles = [p["title"] for p in playlist]
 if playlist_title in titles:
     print("Playlist already exist change title")
 else:
-    new_playlist = yt.create_playlist(title="billboard_100", description="Python project", privacy_status="Public",video_ids=video_ids)
+    new_playlist = yt.create_playlist(title=playlist_title, description="Python project", privacy_status="Public",video_ids=video_ids)
         
 
 
