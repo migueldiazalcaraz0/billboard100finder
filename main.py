@@ -70,7 +70,8 @@ for s in songs:
 
 playlist = yt.get_library_playlists()
 
-# Create Playlist and check for Duplicates
+# Create Playlist and check for Duplicates correctd
+
 titles = [p["title"] for p in playlist]
 if playlist_title in titles:
     print("Playlist already exist change title")
