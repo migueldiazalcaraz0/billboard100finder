@@ -12,6 +12,8 @@ songs = []
 
 rank = []
 
+video_ids = []
+
 playlist_title = "Billboard 100"
 artist = []
 
@@ -43,20 +45,41 @@ for s in song:
 # print(artist)
 # print(songs)
 ## Get Playlist areaa
+
+## Start yt api
 yt = YTMusic("browser.json")
 
-# playlist = yt.get_library_playlists()
-
-# print(playlist)
-## Create Playlist and check for Duplicates
-# for p in playlist:
-#     if p["title"] == playlist_title:
-#         print("Change title")
-#     else:
-#         new_playlist = yt.create_playlist(title="billboard_100", description="Python project", privacy_status="Public",video_ids=songs)
 
 
+## Song ID Grabbing 
 
-print(songs)
+def get_video_ids(query):
+    results = yt.search(query,filter="songs",limit=1)
+    if results:
+        return results[0]["videoId"]
+    return None
+for s in songs:
+    vid = get_video_ids(s)
+    if vid:
+        video_ids.append(vid)
+    else:
+        print(f"Unable to locate{s}")
+
+
+
+
+playlist = yt.get_library_playlists()
+
+# Create Playlist and check for Duplicates
+titles = [p["title"] for p in playlist]
+if playlist_title in titles:
+    print("Playlist already exist change title")
+else:
+    new_playlist = yt.create_playlist(title="billboard_100", description="Python project", privacy_status="Public",video_ids=video_ids)
+        
+
+
+
+
 
 
